@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import re
@@ -232,18 +233,22 @@ DATA:
 """
     async with httpx.AsyncClient(timeout=45.0) as client:
         try:
-            response = await client.post(
-                GEMINI_API,
-                headers={"x-goog-api-key": api_key},
-                json={
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {
-                        "responseMimeType": "application/json",
-                        "responseSchema": GEMINI_RESPONSE_SCHEMA,
-                        "temperature": 0.9,
+            for attempt in range(3):
+                response = await client.post(
+                    GEMINI_API,
+                    headers={"x-goog-api-key": api_key},
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {
+                            "responseMimeType": "application/json",
+                            "responseSchema": GEMINI_RESPONSE_SCHEMA,
+                            "temperature": 0.9,
+                        },
                     },
-                },
-            )
+                )
+                if response.status_code not in (502, 503) or attempt == 2:
+                    break
+                await asyncio.sleep(0.75 * (attempt + 1))
         except httpx.TimeoutException as exc:
             raise HTTPException(
                 status_code=504, detail="Gemini terlalu lama meracik roast. Coba lagi."
@@ -254,6 +259,11 @@ DATA:
             ) from exc
 
     if response.is_error:
+        if response.status_code in (502, 503):
+            raise HTTPException(
+                status_code=503,
+                detail="Gemini sedang tidak tersedia setelah beberapa percobaan. Coba lagi sebentar.",
+            )
         if response.status_code == 404:
             raise HTTPException(
                 status_code=502,
