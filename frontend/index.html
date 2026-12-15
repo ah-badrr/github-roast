@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#09090b" />
-    <title>RoastMyStack — CV-mu siap di-review?</title>
+    <meta name="theme-color" content="#090a09" />
+    <meta name="description" content="Career feedback untuk CV dan GitHub kamu, jujur, spesifik, dan pedasnya bisa diatur." />
+    <title>RoastMyStack — Career review, extra sambal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              ink: "#09090b",
-              panel: "#111114",
-              line: "#29292f",
+              ink: "#090a09",
+              panel: "#111310",
+              line: "#292d25",
               acid: "#d5ff3f",
+              ember: "#ff7547",
             },
             fontFamily: {
               display: ["Space Grotesk", "sans-serif"],
@@ -30,121 +32,226 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        background:
+          radial-gradient(ellipse at 10% 0%, rgba(114, 139, 43, .14), transparent 34rem),
+          radial-gradient(ellipse at 100% 32%, rgba(160, 68, 43, .11), transparent 32rem),
+          #090a09;
+      }
+      .grain {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+        opacity: .13;
+      }
+      .mode-tab[aria-selected="true"] { background: #d5ff3f; color: #10120b; box-shadow: 0 3px 14px rgba(213,255,63,.12); }
+      .persona-choice:has(input:checked) { border-color: rgba(213,255,63,.6); background: rgba(213,255,63,.055); box-shadow: inset 0 0 0 1px rgba(213,255,63,.12); }
+      .spice-choice:has(input:checked) { border-color: rgba(213,255,63,.6); background: rgba(213,255,63,.055); color: #efffc1; }
+      .score-ring { background: conic-gradient(#d5ff3f var(--score-angle), #292d25 var(--score-angle)); }
+      @keyframes slow-spin { to { transform: rotate(360deg); } }
+      .slow-spin { animation: slow-spin 12s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+      }
+    </style>
   </head>
-  <body class="min-h-screen bg-ink font-body text-zinc-100 selection:bg-acid selection:text-ink">
-    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-      <div class="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-lime-500/10 blur-[120px]"></div>
-      <div class="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-orange-500/10 blur-[140px]"></div>
-    </div>
-    <main class="relative mx-auto max-w-6xl px-5 pb-20 pt-7 sm:px-8">
-      <nav class="flex items-center justify-between">
-        <a href="/" class="font-display text-lg font-bold tracking-tight">
-          <span class="text-acid">&gt;_</span> RoastMyStack
+  <body class="min-h-screen font-body text-zinc-100 selection:bg-acid selection:text-ink">
+    <div class="grain pointer-events-none fixed inset-0 z-0" aria-hidden="true"></div>
+    <main class="relative z-10 mx-auto max-w-7xl px-5 pb-12 pt-6 sm:px-8 lg:px-10">
+      <nav class="flex items-center justify-between border-b border-white/[0.07] pb-5">
+        <a href="/" class="group flex items-center gap-3 font-display text-lg font-bold tracking-tight">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-acid/20 bg-acid/10 text-xs font-bold text-acid transition group-hover:rotate-[-6deg]">&gt;_</span>
+          <span>Roast<span class="text-zinc-500">My</span>Stack</span>
         </a>
-        <span class="rounded-full border border-line px-3 py-1 text-xs text-zinc-400">AI career feedback, with extra sambal</span>
+        <span class="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.025] px-3 py-1.5 text-xs text-zinc-400 sm:inline-flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-acid shadow-[0_0_10px_#d5ff3f]"></span>
+          Career review, extra sambal
+        </span>
       </nav>
 
-      <section class="mx-auto max-w-3xl pb-12 pt-16 text-center sm:pt-24">
-        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-lime-400/20 bg-lime-400/5 px-3 py-1.5 text-xs font-medium text-acid">
-          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-acid"></span>
-          CODE REVIEW, TAPI CV
+      <header class="grid items-end gap-7 py-10 sm:py-14 lg:grid-cols-[1fr_auto]">
+        <div>
+          <div class="mb-4 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.23em] text-acid">
+            <span class="h-px w-7 bg-acid/70"></span>
+            Code review, tapi CV
+          </div>
+          <h1 class="max-w-3xl font-display text-4xl font-bold leading-[1.06] tracking-[-.045em] sm:text-6xl">
+            Karier IT-mu,<br class="hidden sm:block" />
+            <span class="text-zinc-500">dibedah.</span> Bukan dihakimi.
+          </h1>
+          <p class="mt-4 max-w-xl text-sm leading-6 text-zinc-400 sm:text-base">
+            Feedback yang jujur, spesifik, dan ada sambalnya. Pilih profil GitHub atau CV-mu—AI kami siap jadi reviewer yang biasanya cuma ada di kepala.
+          </p>
         </div>
-        <h1 class="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
-          CV-mu siap di-<span class="text-acid">roast?</span>
-        </h1>
-        <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
-          Dapatkan review karier IT yang jujur, spesifik, dan pedasnya bisa diatur.
-          Tenang, yang dibakar CV-mu—bukan server production.
-        </p>
-      </section>
-
-      <section class="mx-auto grid max-w-5xl gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <form id="roast-form" class="rounded-2xl border border-line bg-panel/90 p-5 shadow-2xl shadow-black/20 sm:p-7">
-          <div class="mb-6">
-            <h2 class="font-display text-xl font-semibold">Siapa yang mau di-review?</h2>
-            <p class="mt-1 text-sm text-zinc-500">Pilih sumber, atur level sambal, lalu hadapi kenyataan.</p>
+        <div class="hidden items-center gap-3 pb-1 text-right lg:flex">
+          <div class="text-right">
+            <p class="text-[10px] font-semibold uppercase tracking-[.2em] text-zinc-600">Mood reviewer</p>
+            <p id="mood-label" class="mt-1 text-sm font-medium text-zinc-300">Kritis, tapi membantu</p>
           </div>
+          <div class="slow-spin flex h-12 w-12 items-center justify-center rounded-full border border-acid/20 bg-acid/[0.04] text-xl">✳</div>
+        </div>
+      </header>
 
-          <div class="mb-5 grid grid-cols-2 rounded-xl border border-line bg-black/20 p-1" role="tablist" aria-label="Sumber profil">
-            <button type="button" class="mode-tab rounded-lg bg-acid px-3 py-2.5 text-sm font-semibold text-ink" data-mode="github" role="tab" aria-selected="true">GitHub</button>
-            <button type="button" class="mode-tab rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-400 transition hover:text-white" data-mode="cv" role="tab" aria-selected="false">CV / Bio</button>
-          </div>
-
-          <div id="github-panel" class="mode-panel">
-            <label for="github-username" class="mb-2 block text-sm font-medium text-zinc-200">Username GitHub</label>
-            <div class="flex items-center rounded-xl border border-line bg-black/30 px-3 focus-within:border-lime-400/60">
-              <span class="text-zinc-500">github.com/</span>
-              <input id="github-username" name="github-username" autocomplete="off" placeholder="octocat" class="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-zinc-600" />
+      <section class="grid gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-stretch">
+        <form id="roast-form" class="rounded-2xl border border-white/10 bg-panel/90 p-5 shadow-[0_24px_100px_rgba(0,0,0,.26)] sm:p-7">
+          <div class="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[.2em] text-acid">01 <span class="text-zinc-600">/ INPUT</span></p>
+              <h2 class="mt-2 font-display text-xl font-semibold">Bahan roast-mu</h2>
+              <p class="mt-1 text-xs text-zinc-500">Pilih sumber, lalu tentukan siapa yang mengomentari.</p>
             </div>
-            <p class="mt-2 text-xs text-zinc-500">Kami cek profil dan hingga 15 repo terbaru yang publik.</p>
+            <button id="reset-form" type="button" class="rounded-lg px-2 py-1.5 text-xs text-zinc-500 transition hover:bg-white/5 hover:text-zinc-200">Reset</button>
           </div>
 
-          <div id="cv-panel" class="mode-panel hidden">
-            <label for="cv-text" class="mb-2 block text-sm font-medium text-zinc-200">Teks CV atau bio LinkedIn</label>
-            <textarea id="cv-text" rows="6" maxlength="4000" placeholder="Tempel ringkasan pengalaman, skill, project, atau bio LinkedIn-mu di sini..." class="w-full resize-y rounded-xl border border-line bg-black/30 px-3 py-3 text-sm leading-6 text-white outline-none placeholder:text-zinc-600 focus:border-lime-400/60"></textarea>
-            <div class="mt-1 flex items-center justify-between text-xs text-zinc-500">
-              <label class="cursor-pointer text-lime-300 hover:text-acid">
-                Atau unggah PDF
-                <input id="cv-file" type="file" accept="application/pdf,.pdf" class="sr-only" />
-              </label>
-              <span id="char-count">0 / 4000</span>
+          <div class="mb-5 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-black/30 p-1" role="tablist" aria-label="Pilih sumber profil">
+            <button type="button" class="mode-tab rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-400 transition" data-mode="github" role="tab" aria-selected="true" aria-controls="github-panel">⌘ &nbsp; GitHub</button>
+            <button type="button" class="mode-tab rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-400 transition" data-mode="cv" role="tab" aria-selected="false" aria-controls="cv-panel">▤ &nbsp; CV / Bio</button>
+          </div>
+
+          <div id="github-panel" class="mode-panel" role="tabpanel">
+            <label for="github-username" class="mb-2 block text-xs font-semibold text-zinc-300">Username GitHub</label>
+            <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-black/25 px-3 transition focus-within:border-acid/50 focus-within:ring-4 focus-within:ring-acid/[0.06]">
+              <span class="select-none text-sm text-zinc-600">github.com/</span>
+              <input id="github-username" name="github-username" autocomplete="off" placeholder="octocat" class="min-w-0 flex-1 bg-transparent py-3 text-sm text-white outline-none placeholder:text-zinc-700" />
+              <a id="github-preview" href="#" target="_blank" rel="noreferrer" class="hidden rounded-md px-2 py-1 text-xs text-acid hover:bg-acid/10" aria-label="Buka profil GitHub di tab baru">↗</a>
             </div>
-            <p id="file-name" class="mt-2 hidden truncate text-xs text-zinc-400"></p>
+            <div class="mt-2 flex items-center justify-between gap-3">
+              <p class="text-[11px] text-zinc-600">Profil dan hingga 15 repo publik terbaru.</p>
+              <span class="text-[10px] font-medium uppercase tracking-wider text-zinc-600">Coba:</span>
+            </div>
+            <div class="mt-2 flex gap-2">
+              <button type="button" class="sample-user rounded-lg border border-white/[0.08] px-2.5 py-1.5 text-xs text-zinc-400 transition hover:border-acid/30 hover:text-acid" data-username="octocat">@octocat</button>
+              <button type="button" class="sample-user rounded-lg border border-white/[0.08] px-2.5 py-1.5 text-xs text-zinc-400 transition hover:border-acid/30 hover:text-acid" data-username="torvalds">@torvalds</button>
+            </div>
+          </div>
+
+          <div id="cv-panel" class="mode-panel hidden" role="tabpanel">
+            <label for="cv-text" class="mb-2 block text-xs font-semibold text-zinc-300">Teks CV atau bio LinkedIn</label>
+            <textarea id="cv-text" rows="5" maxlength="4000" placeholder="Tempel ringkasan pengalaman, skill, project, atau bio LinkedIn-mu..." class="w-full resize-y rounded-xl border border-white/10 bg-black/25 px-3.5 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-zinc-700 focus:border-acid/50 focus:ring-4 focus:ring-acid/[0.06]"></textarea>
+            <div class="mt-2 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="choose-pdf" type="button" class="rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-zinc-300 transition hover:border-acid/30 hover:text-acid">↑ Pilih PDF</button>
+                <span class="text-[10px] text-zinc-600">Maks. 8 MB</span>
+              </div>
+              <span id="char-count" class="text-[11px] tabular-nums text-zinc-600">0 / 4000</span>
+            </div>
+            <input id="cv-file" type="file" accept="application/pdf,.pdf" class="sr-only" />
+            <div id="file-preview" class="mt-3 hidden items-center justify-between gap-3 rounded-xl border border-acid/15 bg-acid/[0.04] px-3 py-2.5">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-acid/10 text-sm text-acid">PDF</span>
+                <div class="min-w-0">
+                  <p id="file-name" class="truncate text-xs font-medium text-zinc-200"></p>
+                  <p id="file-size" class="text-[10px] text-zinc-500"></p>
+                </div>
+              </div>
+              <button id="remove-file" type="button" class="rounded-md px-2 py-1 text-xs text-zinc-500 transition hover:bg-white/5 hover:text-white" aria-label="Hapus file PDF">Hapus</button>
+            </div>
+            <div id="drop-zone" role="button" tabindex="0" aria-label="Pilih PDF atau letakkan file PDF di sini" class="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/10 py-3 text-xs text-zinc-600 transition hover:border-acid/30 hover:bg-acid/[0.025] hover:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-acid/30">
+              <span>↧</span><span>atau tarik & letakkan PDF di sini</span>
+            </div>
           </div>
 
           <div class="mt-6">
-            <label for="persona" class="mb-2 block text-sm font-medium text-zinc-200">Pilih persona</label>
-            <select id="persona" class="w-full rounded-xl border border-line bg-black/30 px-3 py-3 text-sm text-white outline-none focus:border-lime-400/60">
-              <option>HRD Startup Capek</option>
-              <option>Senior Dev Kurang Tidur</option>
-              <option>Dosen Pembimbing Killer</option>
-            </select>
+            <div class="mb-2 flex items-center justify-between">
+              <label class="text-xs font-semibold text-zinc-300">Pilih persona</label>
+              <span class="text-[10px] uppercase tracking-[.15em] text-zinc-600">02 / REVIEWER</span>
+            </div>
+            <div class="grid gap-2">
+              <label class="persona-choice flex cursor-pointer items-center gap-3 rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2.5 transition hover:border-white/20">
+                <input class="sr-only" type="radio" name="persona" value="HRD Startup Capek" checked />
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-400/10 text-lg">🗂️</span>
+                <span class="min-w-0 flex-1"><span class="block text-xs font-semibold text-zinc-200">HRD Startup Capek</span><span class="mt-0.5 block text-[10px] text-zinc-600">Hiring manager yang sudah kebanyakan meeting.</span></span>
+                <span class="persona-check text-xs text-acid">●</span>
+              </label>
+              <label class="persona-choice flex cursor-pointer items-center gap-3 rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2.5 transition hover:border-white/20">
+                <input class="sr-only" type="radio" name="persona" value="Senior Dev Kurang Tidur" />
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-400/10 text-lg">⌘</span>
+                <span class="min-w-0 flex-1"><span class="block text-xs font-semibold text-zinc-200">Senior Dev Kurang Tidur</span><span class="mt-0.5 block text-[10px] text-zinc-600">Mendeteksi README kosong dari jarak jauh.</span></span>
+                <span class="persona-check hidden text-xs text-acid">●</span>
+              </label>
+              <label class="persona-choice flex cursor-pointer items-center gap-3 rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2.5 transition hover:border-white/20">
+                <input class="sr-only" type="radio" name="persona" value="Dosen Pembimbing Killer" />
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-400/10 text-lg">✎</span>
+                <span class="min-w-0 flex-1"><span class="block text-xs font-semibold text-zinc-200">Dosen Pembimbing Killer</span><span class="mt-0.5 block text-[10px] text-zinc-600">Tidak ada typo yang lolos sidang.</span></span>
+                <span class="persona-check hidden text-xs text-acid">●</span>
+              </label>
+            </div>
           </div>
 
           <fieldset class="mt-6">
-            <legend class="mb-2 block text-sm font-medium text-zinc-200">Spice meter</legend>
+            <div class="mb-2 flex items-center justify-between">
+              <legend class="text-xs font-semibold text-zinc-300">Atur level sambal</legend>
+              <span id="spice-caption" class="text-[10px] font-medium text-acid">Pedas sarkas</span>
+            </div>
             <div class="grid grid-cols-3 gap-2">
-              <label class="spice-choice cursor-pointer rounded-xl border border-line bg-black/20 p-3 text-center transition hover:border-lime-400/50">
+              <label class="spice-choice cursor-pointer rounded-xl border border-white/[0.08] bg-black/20 p-2.5 text-center transition hover:border-white/20">
                 <input class="sr-only" type="radio" name="spice" value="1" />
-                <span class="block text-lg">🌶️</span><span class="mt-1 block text-xs font-semibold">Halus</span>
+                <span class="block text-base">🌶️</span><span class="mt-1 block text-[11px] font-semibold">Halus</span>
               </label>
-              <label class="spice-choice cursor-pointer rounded-xl border border-line bg-black/20 p-3 text-center transition hover:border-lime-400/50">
+              <label class="spice-choice cursor-pointer rounded-xl border border-white/[0.08] bg-black/20 p-2.5 text-center transition hover:border-white/20">
                 <input class="sr-only" type="radio" name="spice" value="2" checked />
-                <span class="block text-lg">🌶️🌶️</span><span class="mt-1 block text-xs font-semibold">Pedas</span>
+                <span class="block text-base">🌶️🌶️</span><span class="mt-1 block text-[11px] font-semibold">Pedas</span>
               </label>
-              <label class="spice-choice cursor-pointer rounded-xl border border-line bg-black/20 p-3 text-center transition hover:border-orange-400/60">
+              <label class="spice-choice cursor-pointer rounded-xl border border-white/[0.08] bg-black/20 p-2.5 text-center transition hover:border-white/20">
                 <input class="sr-only" type="radio" name="spice" value="3" />
-                <span class="block text-lg">🔥</span><span class="mt-1 block text-xs font-semibold">Nuclear</span>
+                <span class="block text-base">🔥</span><span class="mt-1 block text-[11px] font-semibold">Nuclear</span>
               </label>
             </div>
           </fieldset>
 
-          <button id="submit-button" type="submit" class="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-acid px-5 py-3.5 font-display text-sm font-bold text-ink transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60">
-            <span>🔥</span><span id="submit-label">Roast profilku</span>
+          <button id="submit-button" type="submit" class="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-acid px-5 py-3.5 font-display text-sm font-bold text-ink shadow-[0_8px_30px_rgba(213,255,63,.1)] transition hover:-translate-y-0.5 hover:bg-lime-300 hover:shadow-[0_12px_36px_rgba(213,255,63,.18)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60">
+            <span id="submit-icon" class="transition group-hover:rotate-12">✳</span>
+            <span id="submit-label">Mulai roast</span>
+            <span class="ml-auto text-base opacity-50 transition group-hover:translate-x-1">→</span>
           </button>
-          <p id="error-message" class="mt-3 hidden rounded-lg border border-red-500/20 bg-red-500/5 p-3 text-sm text-red-300" role="alert"></p>
+          <p id="error-message" class="mt-3 hidden rounded-xl border border-red-400/20 bg-red-400/[0.06] p-3 text-xs leading-5 text-red-200" role="alert"></p>
+          <p class="mt-3 text-center text-[10px] text-zinc-600">CV dikirim ke Gemini untuk dianalisis; aplikasi tidak menyimpan file.</p>
         </form>
 
-        <section id="result-panel" class="flex min-h-[440px] flex-col rounded-2xl border border-line bg-panel/70 p-5 sm:p-7" aria-live="polite">
-          <div id="empty-state" class="m-auto max-w-sm text-center">
-            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-black/30 text-3xl">🧯</div>
-            <h2 class="font-display text-xl font-semibold">Belum ada yang terbakar</h2>
-            <p class="mt-2 text-sm leading-6 text-zinc-500">Hasil roast-mu akan muncul di sini. Siapkan mental dan sedikit rasa ingin berkembang.</p>
+        <section id="result-panel" class="relative flex min-h-[580px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10120f]/90 p-5 sm:p-7" aria-live="polite">
+          <div class="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-acid/[0.035] blur-3xl" aria-hidden="true"></div>
+          <div class="relative mb-7 flex items-center justify-between border-b border-white/[0.07] pb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[.2em] text-zinc-600">03 <span class="text-zinc-700">/ HASIL</span></p>
+              <h2 class="mt-1 font-display text-lg font-semibold">Review desk</h2>
+            </div>
+            <span id="result-status" class="inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-2.5 py-1 text-[10px] text-zinc-500">
+              <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
+              Menunggu bahan
+            </span>
           </div>
-          <div id="loading-state" class="m-auto hidden max-w-sm text-center">
-            <div class="mx-auto mb-5 flex h-16 w-16 animate-bounce items-center justify-center rounded-2xl border border-lime-400/20 bg-lime-400/5 text-3xl">🔥</div>
-            <h2 class="font-display text-xl font-semibold">Sedang dipanggang...</h2>
-            <p id="loading-message" class="mt-2 min-h-12 text-sm leading-6 text-zinc-400">Mengukur jumlah TODO yang tak pernah disentuh.</p>
-            <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-zinc-800">
-              <div class="h-full w-1/2 animate-pulse rounded-full bg-acid"></div>
+
+          <div id="empty-state" class="relative m-auto max-w-sm py-8 text-center">
+            <div class="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-[28px] border border-white/10 bg-white/[0.025]">
+              <span class="absolute inset-2 rounded-[22px] border border-dashed border-white/[0.08]"></span>
+              <span class="text-4xl">🧯</span>
+              <span class="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full border border-line bg-panel text-xs text-zinc-500">01</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold">Meja review masih kosong</h3>
+            <p class="mx-auto mt-2 max-w-xs text-sm leading-6 text-zinc-500">Masukkan profil atau CV. Kami siapkan kritik membangun dengan lapisan sambal pilihanmu.</p>
+            <div class="mx-auto mt-6 flex max-w-[250px] items-center justify-center gap-2 text-[10px] uppercase tracking-[.15em] text-zinc-700">
+              <span class="h-px flex-1 bg-white/[0.07]"></span> siap membedah <span class="h-px flex-1 bg-white/[0.07]"></span>
             </div>
           </div>
-          <div id="result-content" class="hidden"></div>
+
+          <div id="loading-state" class="relative m-auto hidden max-w-sm py-8 text-center">
+            <div class="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border border-acid/15 bg-acid/[0.035]">
+              <span class="absolute inset-2 animate-spin rounded-full border border-dashed border-acid/30"></span>
+              <span class="text-3xl">🔥</span>
+            </div>
+            <p class="text-[10px] font-bold uppercase tracking-[.2em] text-acid">Sedang diproses</p>
+            <h3 class="mt-2 font-display text-xl font-semibold">Reviewer sedang membaca</h3>
+            <p id="loading-message" class="mt-2 min-h-12 text-sm leading-6 text-zinc-500">Mengukur kepadatan TODO yang tak tersentuh.</p>
+            <div class="mx-auto mt-5 h-1 w-48 overflow-hidden rounded-full bg-white/10"><div class="h-full w-1/3 animate-pulse rounded-full bg-acid"></div></div>
+          </div>
+
+          <div id="result-content" class="relative hidden"></div>
         </section>
       </section>
 
-      <footer class="mt-12 text-center text-xs text-zinc-600">
-        Roast dibuat AI. Anggap sebagai bahan evaluasi, bukan keputusan hiring sungguhan.
+      <footer class="mt-7 flex flex-col items-center justify-between gap-2 border-t border-white/[0.06] pt-5 text-[10px] text-zinc-600 sm:flex-row">
+        <span>RoastMyStack <span class="px-1 text-zinc-800">/</span> Feedback AI untuk karier IT</span>
+        <span>AI bisa salah. Jadikan roast sebagai bahan evaluasi, bukan keputusan hiring.</span>
       </footer>
     </main>
     <script type="module" src="/static/app.js"></script>
