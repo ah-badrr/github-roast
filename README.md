@@ -1,6 +1,6 @@
 # RoastMyStack
 
-Aplikasi web lokal untuk me-roast profil GitHub publik atau teks/PDF CV dengan Gemini `gemini-2.5-flash`. Hasilnya berbahasa Indonesia, bisa diatur personanya dan level pedasnya, serta disertai saran perbaikan.
+Aplikasi web lokal untuk me-roast profil GitHub publik atau teks/PDF CV dengan Gemini `gemini-3.5-flash-lite`. Hasilnya berbahasa Indonesia, bisa diatur personanya dan level pedasnya, serta disertai saran perbaikan.
 
 ## Persyaratan
 

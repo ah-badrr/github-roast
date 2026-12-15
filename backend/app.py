@@ -22,7 +22,7 @@ load_dotenv(ROOT_DIR / ".env")
 GITHUB_API = "https://api.github.com"
 GEMINI_API = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-2.5-flash:generateContent"
+    "gemini-3.5-flash-lite:generateContent"
 )
 MAX_CV_CHARS = 4000
 MAX_PDF_BYTES = 8 * 1024 * 1024
@@ -254,6 +254,11 @@ DATA:
             ) from exc
 
     if response.is_error:
+        if response.status_code == 404:
+            raise HTTPException(
+                status_code=502,
+                detail="Model Gemini tidak tersedia untuk API key ini. Periksa nama model yang dikonfigurasi.",
+            )
         if response.status_code in (401, 403):
             raise HTTPException(
                 status_code=502, detail="Gemini menolak API key. Periksa GEMINI_API_KEY."
