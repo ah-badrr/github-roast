@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
+    <title>RoastMyStack — CV-mu siap di-review?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#09090b",
+              panel: "#111114",
+              line: "#29292f",
+              acid: "#d5ff3f",
+            },
+            fontFamily: {
+              display: ["Space Grotesk", "sans-serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-ink font-body text-zinc-100 selection:bg-acid selection:text-ink">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-lime-500/10 blur-[120px]"></div>
+      <div class="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-orange-500/10 blur-[140px]"></div>
+    </div>
+    <main class="relative mx-auto max-w-6xl px-5 pb-20 pt-7 sm:px-8">
+      <nav class="flex items-center justify-between">
+        <a href="/" class="font-display text-lg font-bold tracking-tight">
+          <span class="text-acid">&gt;_</span> RoastMyStack
+        </a>
+        <span class="rounded-full border border-line px-3 py-1 text-xs text-zinc-400">AI career feedback, with extra sambal</span>
+      </nav>
+
+      <section class="mx-auto max-w-3xl pb-12 pt-16 text-center sm:pt-24">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-lime-400/20 bg-lime-400/5 px-3 py-1.5 text-xs font-medium text-acid">
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-acid"></span>
+          CODE REVIEW, TAPI CV
+        </div>
+        <h1 class="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
+          CV-mu siap di-<span class="text-acid">roast?</span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
+          Dapatkan review karier IT yang jujur, spesifik, dan pedasnya bisa diatur.
+          Tenang, yang dibakar CV-mu—bukan server production.
+        </p>
+      </section>
+
+      <section class="mx-auto grid max-w-5xl gap-5 lg:grid-cols-[0.95fr_1.05fr]">
+        <form id="roast-form" class="rounded-2xl border border-line bg-panel/90 p-5 shadow-2xl shadow-black/20 sm:p-7">
+          <div class="mb-6">
+            <h2 class="font-display text-xl font-semibold">Siapa yang mau di-review?</h2>
+            <p class="mt-1 text-sm text-zinc-500">Pilih sumber, atur level sambal, lalu hadapi kenyataan.</p>
+          </div>
+
+          <div class="mb-5 grid grid-cols-2 rounded-xl border border-line bg-black/20 p-1" role="tablist" aria-label="Sumber profil">
+            <button type="button" class="mode-tab rounded-lg bg-acid px-3 py-2.5 text-sm font-semibold text-ink" data-mode="github" role="tab" aria-selected="true">GitHub</button>
+            <button type="button" class="mode-tab rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-400 transition hover:text-white" data-mode="cv" role="tab" aria-selected="false">CV / Bio</button>
+          </div>
+
+          <div id="github-panel" class="mode-panel">
+            <label for="github-username" class="mb-2 block text-sm font-medium text-zinc-200">Username GitHub</label>
+            <div class="flex items-center rounded-xl border border-line bg-black/30 px-3 focus-within:border-lime-400/60">
+              <span class="text-zinc-500">github.com/</span>
+              <input id="github-username" name="github-username" autocomplete="off" placeholder="octocat" class="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-zinc-600" />
+            </div>
+            <p class="mt-2 text-xs text-zinc-500">Kami cek profil dan hingga 15 repo terbaru yang publik.</p>
+          </div>
+
+          <div id="cv-panel" class="mode-panel hidden">
+            <label for="cv-text" class="mb-2 block text-sm font-medium text-zinc-200">Teks CV atau bio LinkedIn</label>
+            <textarea id="cv-text" rows="6" maxlength="4000" placeholder="Tempel ringkasan pengalaman, skill, project, atau bio LinkedIn-mu di sini..." class="w-full resize-y rounded-xl border border-line bg-black/30 px-3 py-3 text-sm leading-6 text-white outline-none placeholder:text-zinc-600 focus:border-lime-400/60"></textarea>
+            <div class="mt-1 flex items-center justify-between text-xs text-zinc-500">
+              <label class="cursor-pointer text-lime-300 hover:text-acid">
+                Atau unggah PDF
+                <input id="cv-file" type="file" accept="application/pdf,.pdf" class="sr-only" />
+              </label>
+              <span id="char-count">0 / 4000</span>
+            </div>
+            <p id="file-name" class="mt-2 hidden truncate text-xs text-zinc-400"></p>
+          </div>
+
+          <div class="mt-6">
+            <label for="persona" class="mb-2 block text-sm font-medium text-zinc-200">Pilih persona</label>
+            <select id="persona" class="w-full rounded-xl border border-line bg-black/30 px-3 py-3 text-sm text-white outline-none focus:border-lime-400/60">
+              <option>HRD Startup Capek</option>
+              <option>Senior Dev Kurang Tidur</option>
+              <option>Dosen Pembimbing Killer</option>
+            </select>
+          </div>
+
+          <fieldset class="mt-6">
+            <legend class="mb-2 block text-sm font-medium text-zinc-200">Spice meter</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="spice-choice cursor-pointer rounded-xl border border-line bg-black/20 p-3 text-center transition hover:border-lime-400/50">
+                <input class="sr-only" type="radio" name="spice" value="1" />
+                <span class="block text-lg">🌶️</span><span class="mt-1 block text-xs font-semibold">Halus</span>
+              </label>
+              <label class="spice-choice cursor-pointer rounded-xl border border-line bg-black/20 p-3 text-center transition hover:border-lime-400/50">
+                <input class="sr-only" type="radio" name="spice" value="2" checked />
+                <span class="block text-lg">🌶️🌶️</span><span class="mt-1 block text-xs font-semibold">Pedas</span>
+              </label>
+              <label class="spice-choice cursor-pointer rounded-xl border border-line bg-black/20 p-3 text-center transition hover:border-orange-400/60">
+                <input class="sr-only" type="radio" name="spice" value="3" />
+                <span class="block text-lg">🔥</span><span class="mt-1 block text-xs font-semibold">Nuclear</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button id="submit-button" type="submit" class="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-acid px-5 py-3.5 font-display text-sm font-bold text-ink transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60">
+            <span>🔥</span><span id="submit-label">Roast profilku</span>
+          </button>
+          <p id="error-message" class="mt-3 hidden rounded-lg border border-red-500/20 bg-red-500/5 p-3 text-sm text-red-300" role="alert"></p>
+        </form>
+
+        <section id="result-panel" class="flex min-h-[440px] flex-col rounded-2xl border border-line bg-panel/70 p-5 sm:p-7" aria-live="polite">
+          <div id="empty-state" class="m-auto max-w-sm text-center">
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-black/30 text-3xl">🧯</div>
+            <h2 class="font-display text-xl font-semibold">Belum ada yang terbakar</h2>
+            <p class="mt-2 text-sm leading-6 text-zinc-500">Hasil roast-mu akan muncul di sini. Siapkan mental dan sedikit rasa ingin berkembang.</p>
+          </div>
+          <div id="loading-state" class="m-auto hidden max-w-sm text-center">
+            <div class="mx-auto mb-5 flex h-16 w-16 animate-bounce items-center justify-center rounded-2xl border border-lime-400/20 bg-lime-400/5 text-3xl">🔥</div>
+            <h2 class="font-display text-xl font-semibold">Sedang dipanggang...</h2>
+            <p id="loading-message" class="mt-2 min-h-12 text-sm leading-6 text-zinc-400">Mengukur jumlah TODO yang tak pernah disentuh.</p>
+            <div class="mt-5 h-1.5 overflow-hidden rounded-full bg-zinc-800">
+              <div class="h-full w-1/2 animate-pulse rounded-full bg-acid"></div>
+            </div>
+          </div>
+          <div id="result-content" class="hidden"></div>
+        </section>
+      </section>
+
+      <footer class="mt-12 text-center text-xs text-zinc-600">
+        Roast dibuat AI. Anggap sebagai bahan evaluasi, bukan keputusan hiring sungguhan.
+      </footer>
+    </main>
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
